@@ -48,6 +48,15 @@ const (
 
 var retryBaseBackoff = 250 * time.Millisecond
 
+// SetRetryBaseBackoff overrides the retry base delay for tests in other
+// packages (a Retry-After of 0 is treated as absent, so a fake server cannot
+// skip the wait) and returns a restore func.
+func SetRetryBaseBackoff(d time.Duration) (restore func()) {
+	old := retryBaseBackoff
+	retryBaseBackoff = d
+	return func() { retryBaseBackoff = old }
+}
+
 // retryableStatus reports whether a response status code is worth retrying on
 // an idempotent verb. 408, 425, 429, and 5xx (except 501 Not Implemented).
 func retryableStatus(code int) bool {

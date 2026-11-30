@@ -11,6 +11,7 @@ import (
 
 	"github.com/Citadel-Inc/citadel-cli/cmd"
 	"github.com/Citadel-Inc/citadel-cli/internal/apiclient"
+	"github.com/Citadel-Inc/citadel-cli/internal/httpx"
 )
 
 // cliBinPath is built once here: several tests launch the real CLI, and a build
@@ -24,6 +25,7 @@ var (
 // drive a verb directly need the flags and subcommands registered first.
 func TestMain(m *testing.M) {
 	apiclient.ProbeLoopback = false
+	httpx.SetRetryBaseBackoff(0)
 	cmd.NewRootCmd()
 	os.Exit(runWithCLI(m))
 }
