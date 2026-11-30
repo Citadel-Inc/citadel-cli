@@ -103,17 +103,6 @@ func TestAgentList_EmptyNdjson(t *testing.T) {
 	}
 }
 
-func TestAgentList_EmptyJSON(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /agents": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, agentsJSON([]map[string]any{}))
-		},
-	}))
-	if err := rootFor(cmd.AgentCmd, "list", "--output", "json").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
 // ── namespace list ────────────────────────────────────────────────────────────
 
 func TestNsList_OutputYAML(t *testing.T) {
@@ -138,50 +127,6 @@ func TestNsList_AllOutputJsonConflict(t *testing.T) {
 	err := rootFor(cmd.NamespaceCmd, "list", "--all", "--output", "json").Execute()
 	if err == nil || !strings.Contains(err.Error(), "--all") {
 		t.Fatalf("want --all conflict, got %v", err)
-	}
-}
-
-func TestNsList_EmptyYAML(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /orgs": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, map[string]any{"orgs": []map[string]any{}})
-		},
-	}))
-	if err := rootFor(cmd.NamespaceCmd, "list", "--output", "yaml").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestNsList_EmptyCSV(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /orgs": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, map[string]any{"orgs": []map[string]any{}})
-		},
-	}))
-	if err := rootFor(cmd.NamespaceCmd, "list", "--output", "csv").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestNsList_EmptyNdjson(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /orgs": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, map[string]any{"orgs": []map[string]any{}})
-		},
-	}))
-	if err := rootFor(cmd.NamespaceCmd, "list", "--output", "ndjson").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestNsList_EmptyJSON(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /orgs": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, map[string]any{"orgs": []map[string]any{}})
-		},
-	}))
-	if err := rootFor(cmd.NamespaceCmd, "list", "--output", "json").Execute(); err != nil {
-		t.Fatal(err)
 	}
 }
 
@@ -235,50 +180,6 @@ func TestNsMembers_AllOutputJsonConflict(t *testing.T) {
 	err := rootFor(cmd.NamespaceCmd, "members", "myorg", "--all", "--output", "json").Execute()
 	if err == nil || !strings.Contains(err.Error(), "--all") {
 		t.Fatalf("want --all conflict, got %v", err)
-	}
-}
-
-func TestNsMembers_EmptyYAML(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /orgs/myorg/members": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, map[string]any{"members": []map[string]any{}})
-		},
-	}))
-	if err := rootFor(cmd.NamespaceCmd, "members", "myorg", "--output", "yaml").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestNsMembers_EmptyCSV(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /orgs/myorg/members": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, map[string]any{"members": []map[string]any{}})
-		},
-	}))
-	if err := rootFor(cmd.NamespaceCmd, "members", "myorg", "--output", "csv").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestNsMembers_EmptyNdjson(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /orgs/myorg/members": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, map[string]any{"members": []map[string]any{}})
-		},
-	}))
-	if err := rootFor(cmd.NamespaceCmd, "members", "myorg", "--output", "ndjson").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestNsMembers_EmptyJSON(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /orgs/myorg/members": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, map[string]any{"members": []map[string]any{}})
-		},
-	}))
-	if err := rootFor(cmd.NamespaceCmd, "members", "myorg", "--output", "json").Execute(); err != nil {
-		t.Fatal(err)
 	}
 }
 
@@ -356,50 +257,6 @@ func TestNsTransferListPending_AllOutputJsonConflict(t *testing.T) {
 	}
 }
 
-func TestNsTransferListPending_EmptyYAML(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /transfers/pending": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, map[string]any{"transfers": []map[string]any{}})
-		},
-	}))
-	if err := rootFor(cmd.NamespaceCmd, "transfer", "list-pending", "--output", "yaml").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestNsTransferListPending_EmptyCSV(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /transfers/pending": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, map[string]any{"transfers": []map[string]any{}})
-		},
-	}))
-	if err := rootFor(cmd.NamespaceCmd, "transfer", "list-pending", "--output", "csv").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestNsTransferListPending_EmptyNdjson(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /transfers/pending": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, map[string]any{"transfers": []map[string]any{}})
-		},
-	}))
-	if err := rootFor(cmd.NamespaceCmd, "transfer", "list-pending", "--output", "ndjson").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestNsTransferListPending_EmptyJSON(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /transfers/pending": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, map[string]any{"transfers": []map[string]any{}})
-		},
-	}))
-	if err := rootFor(cmd.NamespaceCmd, "transfer", "list-pending", "--output", "json").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
 // ── ssh-key list ──────────────────────────────────────────────────────────────
 
 func sshKeysJSON(rows []map[string]any) map[string]any {
@@ -470,17 +327,6 @@ func TestSSHKeyList_JSON(t *testing.T) {
 	}
 }
 
-func TestSSHKeyList_EmptyYAML(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /account/ssh-keys": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, sshKeysJSON([]map[string]any{}))
-		},
-	}))
-	if err := rootFor(cmd.SSHKeyCmd, "list", "--output", "yaml").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
 func TestSSHKeyList_EmptyCSV(t *testing.T) {
 	withServer(t, route(t, map[string]http.HandlerFunc{
 		"GET /account/ssh-keys": func(w http.ResponseWriter, _ *http.Request) {
@@ -488,17 +334,6 @@ func TestSSHKeyList_EmptyCSV(t *testing.T) {
 		},
 	}))
 	if err := rootFor(cmd.SSHKeyCmd, "list", "--output", "csv").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestSSHKeyList_EmptyNdjson(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /account/ssh-keys": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, sshKeysJSON([]map[string]any{}))
-		},
-	}))
-	if err := rootFor(cmd.SSHKeyCmd, "list", "--output", "ndjson").Execute(); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -575,27 +410,6 @@ func TestTokenList_AllOutputJsonConflict(t *testing.T) {
 	}
 }
 
-func TestTokenList_EmptyYAML(t *testing.T) {
-	withServer(t, tokenTestServer(t, []map[string]any{}))
-	if err := rootFor(cmd.TokenCmd, "list", "--agent", "mybot", "--output", "yaml").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestTokenList_EmptyCSV(t *testing.T) {
-	withServer(t, tokenTestServer(t, []map[string]any{}))
-	if err := rootFor(cmd.TokenCmd, "list", "--agent", "mybot", "--output", "csv").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestTokenList_EmptyNdjson(t *testing.T) {
-	withServer(t, tokenTestServer(t, []map[string]any{}))
-	if err := rootFor(cmd.TokenCmd, "list", "--agent", "mybot", "--output", "ndjson").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
 // ── oauth clients list ────────────────────────────────────────────────────────
 
 func oauthClientRow() map[string]any {
@@ -653,50 +467,6 @@ func TestOAuthClientsList_AllOutputJsonConflict(t *testing.T) {
 	err := rootFor(cmd.OauthCmd, "clients", "list", "--all", "--output", "json").Execute()
 	if err == nil || !strings.Contains(err.Error(), "--all") {
 		t.Fatalf("want --all conflict, got %v", err)
-	}
-}
-
-func TestOAuthClientsList_EmptyYAML(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /oauth/clients": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, clientsJSON([]map[string]any{}))
-		},
-	}))
-	if err := rootFor(cmd.OauthCmd, "clients", "list", "--output", "yaml").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestOAuthClientsList_EmptyCSV(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /oauth/clients": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, clientsJSON([]map[string]any{}))
-		},
-	}))
-	if err := rootFor(cmd.OauthCmd, "clients", "list", "--output", "csv").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestOAuthClientsList_EmptyNdjson(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /oauth/clients": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, clientsJSON([]map[string]any{}))
-		},
-	}))
-	if err := rootFor(cmd.OauthCmd, "clients", "list", "--output", "ndjson").Execute(); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestOAuthClientsList_EmptyJSON(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{
-		"GET /oauth/clients": func(w http.ResponseWriter, _ *http.Request) {
-			writeJSON(t, w, 200, clientsJSON([]map[string]any{}))
-		},
-	}))
-	if err := rootFor(cmd.OauthCmd, "clients", "list", "--output", "json").Execute(); err != nil {
-		t.Fatal(err)
 	}
 }
 

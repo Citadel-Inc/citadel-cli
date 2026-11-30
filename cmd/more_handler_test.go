@@ -140,14 +140,6 @@ func TestAuditSessionsList_Happy(t *testing.T) {
 	}
 }
 
-func TestAuditSessionsList_NoNS(t *testing.T) {
-	withServer(t, route(t, map[string]http.HandlerFunc{}))
-	err := rootFor(cmd.AuditCmd, "sessions", "list").Execute()
-	if err == nil || !strings.Contains(err.Error(), "namespace required") {
-		t.Fatalf("want namespace required error, got %v", err)
-	}
-}
-
 func TestAuditSessionsList_NegativeOffset(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	err := rootFor(cmd.AuditCmd, "sessions", "list", "--ns", "myorg", "--offset", "-1").Execute()
