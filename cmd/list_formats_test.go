@@ -5,6 +5,7 @@ package cmd_test
 // happy-path coverage in handler_test.go and more_handler_test.go.
 
 import (
+	"encoding/json"
 	"net/http"
 	"strings"
 	"testing"
@@ -445,6 +446,27 @@ func TestSSHKeyList_OutputNdjson(t *testing.T) {
 	}))
 	if err := rootFor(cmd.SSHKeyCmd, "list", "--output", "ndjson").Execute(); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestSSHKeyList_JSON(t *testing.T) {
+	withServer(t, route(t, map[string]http.HandlerFunc{
+		"GET /account/ssh-keys": func(w http.ResponseWriter, _ *http.Request) {
+			writeJSON(t, w, 200, sshKeysJSON([]map[string]any{
+				{"id": "kk1", "fingerprint": "SHA256:abc", "created_at": "2026-01-01T00:00:00Z"},
+			}))
+		},
+	}))
+	var sb strings.Builder
+	if err := rootForOut(cmd.SSHKeyCmd, &sb, "list", "--output", "json").Execute(); err != nil {
+		t.Fatal(err)
+	}
+	var rows []map[string]any
+	if err := json.Unmarshal([]byte(sb.String()), &rows); err != nil {
+		t.Fatalf("output is not a JSON array: %v\n%s", err, sb.String())
+	}
+	if len(rows) != 1 || rows[0]["id"] != "kk1" || rows[0]["fingerprint"] != "SHA256:abc" {
+		t.Fatalf("unexpected rows: %v", rows)
 	}
 }
 
