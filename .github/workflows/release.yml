@@ -158,6 +158,12 @@ jobs:
       TAG: ${{ github.ref_name }}
       DRY_RUN: ${{ !startsWith(github.ref, 'refs/tags/') }}
     steps:
+      - name: Checkout this repo for the bump script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: citadel-cli
+
       - name: Checkout tap
         if: ${{ env.DRY_RUN != 'true' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -183,56 +189,7 @@ jobs:
           fi
           mkdir -p dist
           gh release download "$TAG" --pattern SHA256SUMS --dir dist
-          export TAG
-          python3 <<'PY'
-          import os, pathlib, re, sys
-
-          tag = os.environ["TAG"]
-          version = tag[1:] if tag.startswith("v") else tag
-          sums = {}
-          for line in pathlib.Path("dist/SHA256SUMS").read_text().splitlines():
-              parts = line.split()
-              if len(parts) >= 2:
-                  sums[parts[1].lstrip("*")] = parts[0]
-
-          def sha(arch: str) -> str:
-              name = f"citadel-cli_{tag}_darwin_{arch}.tar.gz"
-              digest = sums.get(name)
-              if not digest:
-                  raise SystemExit(f"missing {name} in SHA256SUMS")
-              return digest
-
-          arm_sha = sha("arm64")
-          amd_sha = sha("amd64")
-          formula = pathlib.Path("homebrew-tap/Formula/citadel-cli.rb")
-          text = formula.read_text()
-          text, n = re.subn(
-              r'(?m)^(\s*version\s+")[^"]+("\s*)$',
-              rf"\g<1>{version}\g<2>",
-              text,
-              count=1,
-          )
-          if n != 1:
-              raise SystemExit("failed to rewrite version")
-
-          def repl_arch(src: str, arch: str, digest: str) -> str:
-              url = (
-                  "https://github.com/Citadel-Inc/citadel-cli/releases/download/"
-                  f"{tag}/citadel-cli_{tag}_darwin_{arch}.tar.gz"
-              )
-              pat = (
-                  rf'(url\s+")[^"]*(darwin_{arch})[^"]*'
-                  r'("\s*\n\s*sha256\s+")[0-9a-fA-F]+(")'
-              )
-              out, count = re.subn(pat, rf"\g<1>{url}\g<3>{digest}\g<4>", src, count=1)
-              if count != 1:
-                  raise SystemExit(f"failed to rewrite darwin {arch} url/sha256")
-              return out
-
-          text = repl_arch(text, "arm64", arm_sha)
-          text = repl_arch(text, "amd64", amd_sha)
-          formula.write_text(text)
-          PY
+          python3 citadel-cli/scripts/bump-homebrew-formula.py "$TAG" dist/SHA256SUMS homebrew-tap/Formula/citadel-cli.rb
           git -C homebrew-tap config user.name "github-actions[bot]"
           git -C homebrew-tap config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C homebrew-tap add Formula/citadel-cli.rb
