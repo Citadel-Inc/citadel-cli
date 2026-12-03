@@ -7,7 +7,7 @@ require (
 	github.com/Rethunk-Tech/go-safefs v0.10.0
 	github.com/Totative/go-keyring v0.3.0
 	github.com/aws/aws-sdk-go-v2 v1.49.0
-	github.com/aws/aws-sdk-go-v2/config v1.33.25
+	github.com/aws/aws-sdk-go-v2/config v1.33.26
 	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/modelcontextprotocol/go-sdk v1.9.0
 	github.com/mxschmitt/playwright-go v0.6401.0
