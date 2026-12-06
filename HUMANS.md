@@ -10,7 +10,7 @@ Official CLI for [Citadel](https://src.land/) — repos, namespaces, agents, OAu
 
 Prefer a tagged binary from [GitHub Releases](https://github.com/Citadel-Inc/citadel-cli/releases) (linux/darwin/windows on amd64 and arm64). Put it on `PATH` as `citadel-cli`.
 
-With Go 1.27.2 or newer:
+With Go 1.27.4 or newer:
 
 ```bash
 go install github.com/Citadel-Inc/citadel-cli@latest
@@ -18,7 +18,7 @@ go install github.com/Citadel-Inc/citadel-cli@latest
 
 That lands in `~/go/bin`. `@latest` resolves to the newest `v*` tag whose `go.mod` module path is `github.com/Citadel-Inc/citadel-cli`; `@main` builds current `main`.
 
-Prerequisites for local work: Go 1.27.2+, `golangci-lint` (for `make verify`).
+Prerequisites for local work: Go 1.27.4+, `golangci-lint` (for `make verify`).
 
 ## Usage
 
