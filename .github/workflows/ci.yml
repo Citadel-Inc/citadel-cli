@@ -20,13 +20,14 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+      actions: write # setup-go deletes the cache entry it superseded
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
       - name: Set up Go
-        uses: Rethunk-Tech/gh-actions/setup-go@ed6afe0e127f69c7da2c8178521fa0d049176a00 # v1.36
+        uses: Rethunk-Tech/gh-actions/setup-go@137cc7a9323938b98c8e4883ce1229263b20dcd2 # v1.37
         with:
           run-lint: "true"
           run-govulncheck: "true"
