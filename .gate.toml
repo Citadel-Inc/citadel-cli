@@ -9,3 +9,7 @@ timeout = "5m"
 # golangci-lint spends about a third of its CPU in GC at the default GOGC, and a cold gate is CPU-bound.
 [gates.lint]
 run = "GOGC=400 make lint"
+
+# A cold instrumented fuzz build under load outlasts the 1m default.
+[gates.fuzz]
+timeout = "5m"
