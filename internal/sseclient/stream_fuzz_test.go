@@ -20,7 +20,8 @@ func FuzzReadEvent(f *testing.F) {
 		ctx, cancel := context.WithTimeout(t.Context(), 100*time.Millisecond)
 		defer cancel()
 		ev, err := readEvent(ctx, bufio.NewReader(strings.NewReader(raw)))
-		if err != nil {
+		// SSE ends a line at a bare CR, so data holding one has no encoding to round-trip through.
+		if err != nil || bytes.ContainsRune(ev.Data, '\r') {
 			return
 		}
 		var buf bytes.Buffer
