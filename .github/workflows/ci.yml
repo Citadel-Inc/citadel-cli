@@ -29,6 +29,7 @@ jobs:
       - name: Set up Go
         uses: Rethunk-Tech/gh-actions/setup-go@137cc7a9323938b98c8e4883ce1229263b20dcd2 # v1.37
         with:
+          lint-version: v2.16.0
           run-lint: "true"
           run-govulncheck: "true"
 

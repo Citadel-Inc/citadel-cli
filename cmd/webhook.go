@@ -998,18 +998,17 @@ func completeRepoWebhookIDs(cmd *cobra.Command, args []string, _ string) ([]stri
 	if len(args) > 1 {
 		return nil, cobra.ShellCompDirectiveNoFileComp
 	}
-	ns, slug, err := resolveRepoFromPosOrFlag(cmd, "")
-	if err == nil && len(args) == 0 {
+	if len(args) == 1 {
+		ns, slug, err := resolveRepoFromPosOrFlag(cmd, args[0])
+		if err != nil {
+			return nil, cobra.ShellCompDirectiveError
+		}
 		return lookupWebhookIDs(cmd, ns+"/"+slug)
 	}
-	if len(args) == 0 {
-		return completeRepoSlugs(cmd, args, "")
+	if ns, slug, err := resolveRepoFromPosOrFlag(cmd, ""); err == nil {
+		return lookupWebhookIDs(cmd, ns+"/"+slug)
 	}
-	ns, slug, err = resolveRepoFromPosOrFlag(cmd, args[0])
-	if err != nil {
-		return nil, cobra.ShellCompDirectiveError
-	}
-	return lookupWebhookIDs(cmd, ns+"/"+slug)
+	return completeRepoSlugs(cmd, args, "")
 }
 
 func completeNamespaceWebhookIDs(cmd *cobra.Command, args []string, _ string) ([]string, cobra.ShellCompDirective) {
@@ -1027,18 +1026,17 @@ func completeRepoWebhookDeliveryIDs(cmd *cobra.Command, args []string, _ string)
 	if len(args) > 1 {
 		return nil, cobra.ShellCompDirectiveNoFileComp
 	}
-	ns, slug, err := resolveRepoFromPosOrFlag(cmd, "")
-	if err == nil && len(args) == 0 {
+	if len(args) == 1 {
+		ns, slug, err := resolveRepoFromPosOrFlag(cmd, args[0])
+		if err != nil {
+			return nil, cobra.ShellCompDirectiveError
+		}
 		return lookupWebhookDeliveryIDs(cmd, ns+"/"+slug)
 	}
-	if len(args) == 0 {
-		return completeRepoSlugs(cmd, args, "")
+	if ns, slug, err := resolveRepoFromPosOrFlag(cmd, ""); err == nil {
+		return lookupWebhookDeliveryIDs(cmd, ns+"/"+slug)
 	}
-	ns, slug, err = resolveRepoFromPosOrFlag(cmd, args[0])
-	if err != nil {
-		return nil, cobra.ShellCompDirectiveError
-	}
-	return lookupWebhookDeliveryIDs(cmd, ns+"/"+slug)
+	return completeRepoSlugs(cmd, args, "")
 }
 
 func completeNamespaceWebhookDeliveryIDs(cmd *cobra.Command, args []string, _ string) ([]string, cobra.ShellCompDirective) {
