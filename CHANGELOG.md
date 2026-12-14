@@ -14,7 +14,7 @@ All notable changes to `citadel-cli` are documented here.
 - `provenance` fetches and verifies signed change-provenance reports for a pull request, commit range, or date range.
 - `workload login` signs in as a server-side workload (OIDC token file or ambient AWS credentials) with no developer login.
 
-## v0.5.0 - 2026-11-05
+## [0.5.0] - 2026-11-05
 
 ### Changed
 
@@ -30,7 +30,7 @@ All notable changes to `citadel-cli` are documented here.
 
 - `login` names the server before anything is sent.
 
-## v0.3.0 and v0.4.0
+## [0.3.0] and [0.4.0]
 
 ### Fixed
 
@@ -57,7 +57,7 @@ All notable changes to `citadel-cli` are documented here.
 - `auth git` opens an 8-hour human SSH session for you (fresh key, your own grants) and sets `core.sshCommand` to the host-scoped `hook git-ssh` wrapper, for organizations that require session credentials for pushes. It needs the refresh token from `auth login`.
 - A revoked session (renew returns 410 `session_revoked`) is not reissued: the hook removes its key and token, warns, and stays revoked for the rest of that Claude Code session. A new Claude Code session starts fresh.
 
-## v0.2.0 - 2026-09-21
+## [0.2.0] - 2026-09-21
 
 ### Added
 
@@ -76,7 +76,7 @@ All notable changes to `citadel-cli` are documented here.
 - Go module path is `github.com/Citadel-Inc/citadel-cli`. Install docs require Go 1.27.1+ and prefer GitHub Release binaries over `go install`.
 - `doctor` probes `GET /healthz` on the resolved REST host (`api.src.land` when the configured server is `mcp.src.land`) so a live MCP endpoint cannot mask an API outage.
 
-## v0.1.0 - 2026-05-07
+## [0.1.0] - 2026-05-07
 
 Initial visible release of the Citadel command-line client.
 
