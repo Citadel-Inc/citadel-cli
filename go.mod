@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	github.com/Rethunk-Tech/go-httpkit v0.3.2
 	github.com/Rethunk-Tech/go-safefs v0.10.0
-	github.com/Totative/go-keyring v0.3.0
+	github.com/Totative/go-keyring v0.4.0
 	github.com/aws/aws-sdk-go-v2 v1.49.1
 	github.com/aws/aws-sdk-go-v2/config v1.33.30
 	github.com/golang-jwt/jwt/v5 v5.4.0
