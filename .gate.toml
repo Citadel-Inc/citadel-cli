@@ -1,3 +1,5 @@
+# docs/cli.md is read by cmd/cli_doc_test.go, so it stays gate input.
+inert = ["*.md", "LICENSE", "NOTICE", "docs/cursor-hooks-verification.md", "specs/**"]
 # CI vets and runs the race tests with a per-package coverage floor; detection's plain `go test ./...` does neither.
 [gates.vet]
 run = "go vet ./..."
