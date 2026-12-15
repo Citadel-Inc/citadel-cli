@@ -4,6 +4,8 @@ All notable changes to `citadel-cli` are documented here.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-15
+
 ### Removed
 
 - **BREAKING:** `repo webhook list` and `namespace webhook list` no longer take `--limit`, `--cursor` or `--all`. Migration: drop these flags from scripts. The endpoint is unpaginated and returns every webhook in one response, and the cursor was never sent.
