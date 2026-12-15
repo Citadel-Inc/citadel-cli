@@ -1,9 +1,9 @@
-github.com/Rethunk-Tech/go-desktopenv v0.9.3 h1:9rgcHXSy5GNNdZKdQ6gYuYQ4u1PAm2bw74KfDm/2BzY=
-github.com/Rethunk-Tech/go-desktopenv v0.9.3/go.mod h1:G7gv1uDxve66+uUGfjxT/giZKC5PCh1UOwIOat9srzw=
-github.com/Rethunk-Tech/go-httpkit v0.3.2 h1:CgAqZ0zXhJv4t06MVeBzc6BuruaaoVm8hKxIpUI5tz8=
-github.com/Rethunk-Tech/go-httpkit v0.3.2/go.mod h1:t37P44k1JHd2Y3WFgpSUtgnDMQksyEyEd+WzdQaSdhY=
-github.com/Rethunk-Tech/go-safefs v0.10.0 h1:Mgey3ZSnsmHOAZqQBN0hAYyKyQNhrwjkJqnNbQD542I=
-github.com/Rethunk-Tech/go-safefs v0.10.0/go.mod h1:XfVUSO6B0XiU6C2v9sZXlEX/PP0eOAuYIt/0g7346Tk=
+github.com/Rethunk-Tech/go-desktopenv v0.9.4 h1:N5cT08H5wu1sqa34w8TgEhuVCIu9zUjWu3HDwPLZ4/w=
+github.com/Rethunk-Tech/go-desktopenv v0.9.4/go.mod h1:qPESOP8hwzEvsuHipg5G3if+oHGP9gTjbKY8abqUK+I=
+github.com/Rethunk-Tech/go-httpkit v0.3.3 h1:JaC3XPDv/LzC+Yqup4IW8SWpqL7c5JIzgUCgWtMaIm4=
+github.com/Rethunk-Tech/go-httpkit v0.3.3/go.mod h1:Mgw5f1tZoRz9g6Wh4dg1fW9jumGyhvytfif5tx69zFQ=
+github.com/Rethunk-Tech/go-safefs v0.10.1 h1:B4HFZfvMfIfsEO+xSmagfSPp+edeoFc+RodI6lSlXFo=
+github.com/Rethunk-Tech/go-safefs v0.10.1/go.mod h1:CAT+t/qvWSGla+BpraoPoej+/RfoAiHH3xFMZ5Z9ePQ=
 github.com/Totative/go-keyring v0.4.1 h1:/lKkN0E9qRtR+g7LqMsSg7Z47VSTg/QZAW3IRC6VKlg=
 github.com/Totative/go-keyring v0.4.1/go.mod h1:z3ZP/e6B3b3O9hrUdtiIAASbytB03ZKfTO3b60ANnrc=
 github.com/aws/aws-sdk-go-v2 v1.50.0 h1:7nzUhcDVbRWXbHmOuPHVMVFI5NRILmEtHNSY3gMdoeY=

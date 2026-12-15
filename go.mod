@@ -3,8 +3,8 @@ module github.com/Citadel-Inc/citadel-cli
 go 1.27.5
 
 require (
-	github.com/Rethunk-Tech/go-httpkit v0.3.2
-	github.com/Rethunk-Tech/go-safefs v0.10.0
+	github.com/Rethunk-Tech/go-httpkit v0.3.3
+	github.com/Rethunk-Tech/go-safefs v0.10.1
 	github.com/Totative/go-keyring v0.4.1
 	github.com/aws/aws-sdk-go-v2 v1.50.0
 	github.com/aws/aws-sdk-go-v2/config v1.34.0
@@ -21,7 +21,7 @@ require (
 )
 
 require (
-	github.com/Rethunk-Tech/go-desktopenv v0.9.3 // indirect
+	github.com/Rethunk-Tech/go-desktopenv v0.9.4 // indirect
 	github.com/aws/aws-sdk-go-v2/credentials v1.22.0 // indirect
 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.14 // indirect
 	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.17 // indirect
