@@ -4,6 +4,7 @@ version: "2"
 linters:
   # canon go-golangci-lint-00002
   default: standard
+  disable: []
   enable:
     - asasalint
     - bidichk
@@ -61,7 +62,7 @@ linters:
     generated: lax
     rules:
       # canon go-golangci-lint-00017
-      - path: _test\.go
+      - path: (_test\.go$|(^|/)\w*test\w*/)
         linters:
           - gocognit
           - gosec
@@ -70,14 +71,12 @@ linters:
         linters:
           - gosec
         text: ^G703
+      # canon go-golangci-lint-00019
+      - path: _(windows|linux)\.go$
+        linters:
+          - gosec
+        text: ^G103
   settings:
-    # canon go-golangci-lint-00017
-    gocognit:
-      min-complexity: 30
-    # canon go-golangci-lint-00016
-    usetesting:
-      context-background: true
-      context-todo: true
     # canon go-golangci-lint-00008
     govet:
       enable-all: true
@@ -104,6 +103,7 @@ linters:
         - github.com/wailsapp/wails/v3
     # canon go-golangci-lint-00009
     gocritic:
+      disabled-checks: []
       disabled-tags:
         - experimental
         - opinionated
@@ -117,6 +117,13 @@ linters:
         - fmt.Fprintln
         - (*database/sql.Tx).Rollback
         - (github.com/jackc/pgx/v5.Tx).Rollback
+    # canon go-golangci-lint-00017
+    gocognit:
+      min-complexity: 30
+    # canon go-golangci-lint-00016
+    usetesting:
+      context-background: true
+      context-todo: true
     # canon go-golangci-lint-00005
     staticcheck:
       checks: ["all"]
@@ -124,6 +131,10 @@ linters:
     nolintlint:
       require-explanation: true
       require-specific: true
+
+# canon go-golangci-lint-00002
+run:
+  tests: true
 
 # canon go-golangci-lint-00003
 issues:
