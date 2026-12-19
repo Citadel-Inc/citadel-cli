@@ -295,7 +295,7 @@ func mergeAllowRule(path, rule string, install, strictLists bool) error {
 	if err != nil {
 		return err
 	}
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil { //nolint:gosec // The settings dir is user-visible.
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return err
 	}
 	return safefs.WriteFileAtomic(path, append(out, '\n'), mode)
@@ -372,7 +372,7 @@ func mergeClaudeHooks(path string, install bool, commands map[string]string) (bo
 	if err != nil {
 		return false, err
 	}
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil { //nolint:gosec // settings dir is user-visible config
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return false, err
 	}
 	return true, safefs.WriteFileAtomic(path, append(out, '\n'), mode)
@@ -469,7 +469,7 @@ func mergeCursorHooks(path string, install bool, commands map[string]string) (bo
 	if err != nil {
 		return false, err
 	}
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil { //nolint:gosec // hooks dir is user-visible config
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return false, err
 	}
 	return true, safefs.WriteFileAtomic(path, append(out, '\n'), mode)

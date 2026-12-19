@@ -21,7 +21,7 @@ const (
 )
 
 func encodeCursorInt64(value int64) uint64 {
-	return uint64(value) //nolint:gosec // Fixed-width cursor fields preserve signed integer bits.
+	return uint64(value)
 }
 
 func EncodeDesc(t time.Time, id uuid.UUID) string {

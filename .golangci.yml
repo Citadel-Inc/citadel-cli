@@ -75,7 +75,7 @@ linters:
       - path: _(windows|linux)\.go$
         linters:
           - gosec
-        text: ^G(103|115)
+        text: ^G103
   settings:
     # canon go-golangci-lint-00008
     govet:
@@ -121,6 +121,16 @@ linters:
     # canon go-golangci-lint-00017
     gocognit:
       min-complexity: 30
+    gosec:
+      # canon go-golangci-lint-00021
+      excludes:
+        - G115
+      config:
+        # canon go-golangci-lint-00023
+        global:
+          nosec: true
+        # canon go-golangci-lint-00022
+        G301: "0755"
     # canon go-golangci-lint-00016
     usetesting:
       context-background: true

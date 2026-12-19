@@ -4,8 +4,15 @@
 # package, never a module average. COVERAGE_SKIP_REGEX names an exclusion. With GITHUB_STEP_SUMMARY set it appends a table.
 set -euo pipefail
 
-# Anchor to the repo root: go test runs against the module, not the caller cwd.
-cd "$(git -C "$(dirname "$(readlink -f "$0")")" rev-parse --show-toplevel)"
+# Anchor to the module this script sits in, which is not the git root when go.mod is nested:
+# go test runs against the module, not the caller cwd.
+cd "$(dirname "$(readlink -f "$0")")"
+gomod="$(go env GOMOD)"
+if [[ ! -f "$gomod" ]]; then
+  printf 'coverage gate: no go.mod at or above %s\n' "$PWD" >&2
+  exit 2
+fi
+cd "$(dirname "$gomod")"
 
 MIN="${COVERAGE_MIN:-75}"
 SKIP="${COVERAGE_SKIP_REGEX:-}"
