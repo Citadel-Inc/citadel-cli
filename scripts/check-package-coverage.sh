@@ -6,6 +6,9 @@
 
 set -euo pipefail
 
+# Anchor to the repo root: go test runs against the module, not the caller cwd.
+cd "$(git -C "$(dirname "$(readlink -f "$0")")" rev-parse --show-toplevel)"
+
 MIN="${COVERAGE_MIN:-75}"
 SKIP="${COVERAGE_SKIP_REGEX:-}"
 MODULE="github.com/Citadel-Inc/citadel-cli"
