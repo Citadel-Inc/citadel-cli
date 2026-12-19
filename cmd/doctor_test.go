@@ -117,7 +117,6 @@ func TestCheckAuthToken_Missing(t *testing.T) {
 }
 
 func TestCheckAuthToken_OpaqueToken(t *testing.T) {
-	//nolint:gosec // fixture credential, not a secret
 	got := checkAuthToken(clicfg.Config{AccessToken: "ag_at_opaque_random_bytes"})
 	if got.status != statusPass {
 		t.Errorf("opaque token should PASS: %s", got)
@@ -261,7 +260,6 @@ func newDoctorGitRepo(t *testing.T, origin string) string {
 	if origin == "" {
 		return dir
 	}
-	//nolint:gosec // The test supplies the origin fixture and controls the git command.
 	cmd = exec.CommandContext(t.Context(), "git", "remote", "add", "origin", origin)
 	cmd.Dir = dir
 	if output, err := cmd.CombinedOutput(); err != nil {

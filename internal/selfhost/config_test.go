@@ -62,12 +62,10 @@ func TestSave_WriteFileFails_Selfhost(t *testing.T) {
 	if err := os.MkdirAll(cfgDir, 0o700); err != nil {
 		t.Fatal(err)
 	}
-	//nolint:gosec // The test removes directory write permission to force a write error.
 	if err := os.Chmod(cfgDir, 0o500); err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() {
-		//nolint:gosec // Cleanup restores permissions after an intentional permission test.
 		_ = os.Chmod(cfgDir, 0o700)
 	})
 	t.Setenv("CITADEL_SELF_HOST_CONFIG", filepath.Join(cfgDir, "self-host.yaml"))

@@ -247,7 +247,6 @@ func TestSave_OpenFileFails(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer func() {
-		//nolint:gosec // Cleanup restores permissions after an intentional permission test.
 		_ = os.Chmod(dir, 0o700)
 	}()
 
@@ -280,7 +279,6 @@ func TestLoad_StatError_NonTraversableParent(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() {
-		//nolint:gosec // Cleanup restores permissions after an intentional permission test.
 		_ = os.Chmod(dir, 0o700)
 	})
 

@@ -56,7 +56,6 @@ func TestApplyMigrations_BinaryFails(t *testing.T) {
 	// Stub `supabase` that exits non-zero so the cmd.CombinedOutput error path is exercised.
 	dir := t.TempDir()
 	stub := dir + "/supabase"
-	//nolint:gosec // Fixture script must be executable by the test.
 	if err := os.WriteFile(stub, []byte("#!/bin/sh\nexit 1\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -72,7 +71,6 @@ func TestApplyMigrations_InheritsEnvironment(t *testing.T) {
 		t.Skip("shell stub")
 	}
 	dir := t.TempDir()
-	//nolint:gosec // Fixture script must be executable by the test.
 	if err := os.WriteFile(filepath.Join(dir, "supabase"), []byte("#!/bin/sh\necho \"Applying migration $SUPABASE_DB_URL\"\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}

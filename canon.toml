@@ -1,5 +1,1 @@
 [deviations]
-"patterns-gitleaks-00001 paths:internal/selfhost/internal_test\\.go" = "Go test fixtures hold fake credentials, not live ones"
-"patterns-gitleaks-00001 paths:internal/selfhost/config_test\\.go" = "Go test fixtures hold fake credentials, not live ones"
-"patterns-gitleaks-00001 paths:internal/selfhost/integration_test\\.go" = "Go test fixtures hold fake credentials, not live ones"
-"patterns-gitleaks-00001 paths:cmd/handler_test\\.go" = "Go test fixtures hold fake credentials, not live ones"

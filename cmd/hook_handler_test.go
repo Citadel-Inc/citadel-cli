@@ -19,7 +19,7 @@ import (
 )
 
 func readFile(path string) ([]byte, error) {
-	return os.ReadFile(path) //nolint:gosec // test-owned temp path
+	return os.ReadFile(path)
 }
 
 func runHook(t *testing.T, stdin string, args ...string) string {
@@ -38,7 +38,7 @@ func gitRepoWithOrigin(t *testing.T, origin string) string {
 	t.Helper()
 	dir := t.TempDir()
 	for _, args := range [][]string{{"init", "-q"}, {"remote", "add", "origin", origin}} {
-		c := exec.CommandContext(t.Context(), "git", args...) //nolint:gosec // fixed git verb, test-owned args
+		c := exec.CommandContext(t.Context(), "git", args...)
 		c.Dir = dir
 		if b, err := c.CombinedOutput(); err != nil {
 			t.Fatalf("git %v: %v %s", args, err, b)
@@ -216,7 +216,7 @@ func TestHookSessionStartSendsRepo_Hermetic(t *testing.T) {
 	runHook(t, in, args...)
 	state := filepath.Join(os.Getenv("XDG_RUNTIME_DIR"), "citadel", "sessions", "reissue", "state.json")
 	expired, _ := json.Marshal(map[string]any{"session_id": "sess", "agent_name": "a", "expires_at": time.Now().Add(-time.Minute), "token": "tok", "repo": "acme/app"})
-	if err := os.WriteFile(state, expired, 0o600); err != nil { //nolint:gosec // test-owned temp path
+	if err := os.WriteFile(state, expired, 0o600); err != nil {
 		t.Fatal(err)
 	}
 	gone.Store(true)
@@ -381,11 +381,11 @@ func TestHookGitSSH_HostScoped_Hermetic(t *testing.T) {
 	fakeDir := t.TempDir()
 	argsFile := filepath.Join(fakeDir, "args")
 	fake := "#!/bin/sh\nprintf '%s\\n' \"$@\" > " + shellQ(argsFile) + "\n"
-	if err := os.WriteFile(filepath.Join(fakeDir, "ssh"), []byte(fake), 0o700); err != nil { //nolint:gosec // test fake must be executable
+	if err := os.WriteFile(filepath.Join(fakeDir, "ssh"), []byte(fake), 0o700); err != nil {
 		t.Fatal(err)
 	}
 	run := func(host string) string {
-		c := exec.CommandContext(t.Context(), bin, "hook", "git-ssh", "/k/id", "-o", "SendEnv=GIT_PROTOCOL", "-p", "2222", "git@"+host, "git-upload-pack 'a/b.git'") //nolint:gosec // test-owned binary
+		c := exec.CommandContext(t.Context(), bin, "hook", "git-ssh", "/k/id", "-o", "SendEnv=GIT_PROTOCOL", "-p", "2222", "git@"+host, "git-upload-pack 'a/b.git'")
 		c.Env = append(cliEnv(), "PATH="+fakeDir+":"+os.Getenv("PATH"), "CITADEL_GIT_HOSTS=", "XDG_CONFIG_HOME="+t.TempDir(), "HOME="+t.TempDir())
 		if b, err := c.CombinedOutput(); err != nil {
 			t.Fatalf("git-ssh %s: %v %s", host, err, b)
@@ -469,7 +469,7 @@ func TestHookRenewReissueAndRequire_Hermetic(t *testing.T) {
 	stateFile := filepath.Join(os.Getenv("XDG_RUNTIME_DIR"), "citadel", "sessions", "s9", "state.json")
 	expire := func() {
 		near, _ := json.Marshal(map[string]any{"session_id": "sess-1", "agent_name": "claude-code-box", "expires_at": time.Now().Add(-time.Minute), "token": "tok-1", "scopes": []string{"code:read"}})
-		if err := os.WriteFile(stateFile, near, 0o600); err != nil { //nolint:gosec // test-owned temp path
+		if err := os.WriteFile(stateFile, near, 0o600); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -490,7 +490,7 @@ func TestHookRenewReissueAndRequire_Hermetic(t *testing.T) {
 		t.Fatalf("state lacks the new token: %s", st)
 	}
 
-	cred := exec.CommandContext(t.Context(), buildCLI(t), "hook", "git-credential", "get") //nolint:gosec // test-owned binary
+	cred := exec.CommandContext(t.Context(), buildCLI(t), "hook", "git-credential", "get")
 	cred.Env = append(cliEnv(), "CITADEL_ACCESS_TOKEN=stale", "CITADEL_AGENT_SESSION=sess-1", "CITADEL_HOOK_STATE="+filepath.Dir(stateFile))
 	if b, err := cred.Output(); err != nil || !strings.Contains(string(b), "password=tok-2\n") {
 		t.Fatalf("credential after reissue = %q (%v), want the token from state", b, err)
@@ -503,7 +503,7 @@ func TestHookRenewReissueAndRequire_Hermetic(t *testing.T) {
 		t.Fatalf("revoked session must deny push: %q", out)
 	}
 	keyFile := filepath.Join(filepath.Dir(stateFile), "id_ed25519")
-	if _, err := os.Stat(keyFile); err == nil { //nolint:gosec // test-owned temp path
+	if _, err := os.Stat(keyFile); err == nil {
 		t.Fatal("revoked session left its key behind")
 	}
 	if st, _ := readFile(stateFile); strings.Contains(string(st), "tok-") || !strings.Contains(string(st), `"revoked":true`) {
@@ -516,7 +516,7 @@ func TestHookRenewReissueAndRequire_Hermetic(t *testing.T) {
 	}
 
 	// No state at all: a push to a Citadel host is denied, other commands and hosts are not.
-	if err := os.Remove(stateFile); err != nil { //nolint:gosec // test-owned temp path
+	if err := os.Remove(stateFile); err != nil {
 		t.Fatal(err)
 	}
 	if out := runHook(t, in, "renew", "--require"); !strings.Contains(out, `"permissionDecision":"deny"`) {
@@ -591,7 +591,7 @@ func TestAuthGit_Hermetic(t *testing.T) {
 		t.Fatal(err)
 	}
 	gitCfg := filepath.Join(t.TempDir(), "gitconfig")
-	c := exec.CommandContext(t.Context(), bin, "auth", "git") //nolint:gosec // test-owned binary
+	c := exec.CommandContext(t.Context(), bin, "auth", "git")
 	c.Env = append(cliEnv(), "CITADEL_SERVER="+srv.URL, "CITADEL_ACCESS_TOKEN=", "XDG_CONFIG_HOME="+cfgHome, "XDG_RUNTIME_DIR="+t.TempDir(), "GIT_CONFIG_GLOBAL="+gitCfg)
 	if out, err := c.CombinedOutput(); err != nil {
 		t.Fatalf("auth git: %v %s", err, out)
@@ -679,7 +679,7 @@ func TestHookCursorSession_Hermetic(t *testing.T) {
 		t.Fatalf("sessionStart output = %+v", out)
 	}
 	local := func(repo, key string) string {
-		b, _ := exec.CommandContext(t.Context(), "git", "-C", repo, "config", "--local", "--get-all", key).Output() //nolint:gosec // fixed git verb, test-owned args
+		b, _ := exec.CommandContext(t.Context(), "git", "-C", repo, "config", "--local", "--get-all", key).Output()
 		return strings.TrimSpace(string(b))
 	}
 	if !strings.Contains(local(repo, "core.sshCommand"), "hook git-ssh") {

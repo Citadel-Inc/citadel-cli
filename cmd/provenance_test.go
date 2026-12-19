@@ -113,7 +113,7 @@ func TestHookCommitTrailers_InstallAndRemove(t *testing.T) {
 
 	// A developer's own hook is never replaced or removed.
 	mine := "#!/bin/sh\necho mine\n"
-	if err := os.WriteFile(hook, []byte(mine), 0o755); err != nil { //nolint:gosec // test hook must be executable
+	if err := os.WriteFile(hook, []byte(mine), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	runHook(t, in, "session-start")

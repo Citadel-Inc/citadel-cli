@@ -382,7 +382,6 @@ func repoAPIServer(t *testing.T) *httptest.Server {
 
 func readGitLog(t *testing.T, logPath string) []fakeGitInvocation {
 	t.Helper()
-	//nolint:gosec // logPath is a test-created temporary path.
 	f, err := os.Open(logPath)
 	if err != nil {
 		if os.IsNotExist(err) {

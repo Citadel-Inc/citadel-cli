@@ -40,7 +40,7 @@ func runWithCLI(m *testing.M) int {
 	cliBinPath = filepath.Join(dir, "citadel-cli")
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 	defer cancel()
-	build := exec.CommandContext(ctx, "go", "build", "-o", cliBinPath, "..") //nolint:gosec // fixed go verb, test-owned path
+	build := exec.CommandContext(ctx, "go", "build", "-o", cliBinPath, "..")
 	if b, err := build.CombinedOutput(); err != nil {
 		cliBinErr = fmt.Errorf("go build: %w %s", err, b)
 	}
