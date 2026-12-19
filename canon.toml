@@ -1,1 +1,2 @@
 [deviations]
+"go-golangci-lint-00013 ireturn.allow:github.com/Citadel-Inc/citadel-cli/cmd.sseEventHandler" = "the --output flag chooses one of two sseEventHandler implementations"
