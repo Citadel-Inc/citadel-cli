@@ -99,6 +99,8 @@ linters:
         - github.com/Citadel-Inc/citadel-cli/cmd.sseEventHandler
     # canon go-golangci-lint-00011
     gomoddirectives:
+      exclude-forbidden: true
+      toolchain-forbidden: true
       replace-local: true
       replace-allow-list:
         - github.com/wailsapp/wails/v3
