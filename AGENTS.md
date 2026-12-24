@@ -20,6 +20,7 @@ Specs are edited directly. Releases on `v*` tags.
 
 - Task bullets `- [ ]` / `- [x]`; priority headings only in `tasks.md`.
 - Edit spec status, DTG stamps, and `tasks.md` checkboxes directly.
+- Account security, avatar and privacy settings belong to the web settings panel: do not restore `account passkey` / `account device`, and no MFA recovery under `account`.
 
 ## Test conventions
 
