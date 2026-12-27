@@ -1,7 +1,7 @@
 github.com/Rethunk-Tech/go-desktopenv v0.9.4 h1:N5cT08H5wu1sqa34w8TgEhuVCIu9zUjWu3HDwPLZ4/w=
 github.com/Rethunk-Tech/go-desktopenv v0.9.4/go.mod h1:qPESOP8hwzEvsuHipg5G3if+oHGP9gTjbKY8abqUK+I=
-github.com/Rethunk-Tech/go-httpkit v0.3.3 h1:JaC3XPDv/LzC+Yqup4IW8SWpqL7c5JIzgUCgWtMaIm4=
-github.com/Rethunk-Tech/go-httpkit v0.3.3/go.mod h1:Mgw5f1tZoRz9g6Wh4dg1fW9jumGyhvytfif5tx69zFQ=
+github.com/Rethunk-Tech/go-httpkit v0.3.4 h1:G96cDQtUvHrP5cDi1sJiSnvmPtO3Gpayh/rejAlQHaM=
+github.com/Rethunk-Tech/go-httpkit v0.3.4/go.mod h1:v23zrrCIIbhfSCg3joI3mTEDBbzGGgjpAK3mbF7fr7M=
 github.com/Rethunk-Tech/go-safefs v0.10.1 h1:B4HFZfvMfIfsEO+xSmagfSPp+edeoFc+RodI6lSlXFo=
 github.com/Rethunk-Tech/go-safefs v0.10.1/go.mod h1:CAT+t/qvWSGla+BpraoPoej+/RfoAiHH3xFMZ5Z9ePQ=
 github.com/Totative/go-keyring v0.4.1 h1:/lKkN0E9qRtR+g7LqMsSg7Z47VSTg/QZAW3IRC6VKlg=
@@ -72,8 +72,8 @@ github.com/spf13/cobra v1.10.2/go.mod h1:7C1pvHqHw5A4vrJfjNwvOdzYu0Gml16OCs2GRiT
 github.com/spf13/pflag v1.0.9/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
 github.com/spf13/pflag v1.1.0 h1:6W6MbVUrnMb8PEhjkqwsVLY7ryuzRfFHF4mQd7L94ag=
 github.com/spf13/pflag v1.1.0/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
-github.com/stretchr/objx v0.8.0 h1:rm9oMkeprG/wHifkZP4EuDww9S0mvEaQ/p9cXTNT4cw=
-github.com/stretchr/objx v0.8.0/go.mod h1:xSzHnPHkdEv7vtgdQej8atlCuU1mdX+ELge8bn0hCsE=
+github.com/stretchr/objx v0.9.0 h1:+EFflNBnOG5nNwSw4GXXVbVnfc0zU09GwtoV+orkgOc=
+github.com/stretchr/objx v0.9.0/go.mod h1:xSzHnPHkdEv7vtgdQej8atlCuU1mdX+ELge8bn0hCsE=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 github.com/yosida95/uritemplate/v3 v3.0.2 h1:Ed3Oyj9yrmi9087+NczuL5BwkIc4wvTb5zIM+UJPGz4=

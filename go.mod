@@ -3,7 +3,7 @@ module github.com/Citadel-Inc/citadel-cli
 go 1.27.5
 
 require (
-	github.com/Rethunk-Tech/go-httpkit v0.3.3
+	github.com/Rethunk-Tech/go-httpkit v0.3.4
 	github.com/Rethunk-Tech/go-safefs v0.10.1
 	github.com/Totative/go-keyring v0.4.1
 	github.com/aws/aws-sdk-go-v2 v1.51.2
