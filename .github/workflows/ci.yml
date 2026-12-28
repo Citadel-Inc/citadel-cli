@@ -2,8 +2,10 @@ name: CI
 
 on:
   push:
+    paths-ignore: ["AGENTS.md", "CLAUDE.md", "CHANGELOG.md", "CONTRIBUTING.md", "HUMANS.md", "TODO.md", "docs/cursor-hooks-verification.md"]
     branches: [main]
   pull_request:
+    paths-ignore: ["AGENTS.md", "CLAUDE.md", "CHANGELOG.md", "CONTRIBUTING.md", "HUMANS.md", "TODO.md", "docs/cursor-hooks-verification.md"]
     branches: [main]
 
 concurrency:
