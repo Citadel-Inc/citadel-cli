@@ -106,7 +106,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Go
-        uses: Rethunk-Tech/gh-actions/setup-go@f0d929d6021298eb90360c8630c208e854957def # v1.39
+        uses: Rethunk-Tech/gh-actions/setup-go@dcd8d1d8718ba599e0bf9a24d5745bc20e891c7d # v1.40
         with:
           lint-version: v2.16.0
           run-lint: "true"
