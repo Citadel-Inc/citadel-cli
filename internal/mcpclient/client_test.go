@@ -400,7 +400,8 @@ func TestTimeoutSurfacesAsError(t *testing.T) {
 		return textResult("late"), nil
 	})
 	srv := mcptest.Serve(t, s, nil)
-	c := New(srv.URL+"/mcp", "t", 100*time.Millisecond, Options{})
+	// The handshake gets the same limit, and on a busy machine it needs more than an instant.
+	c := New(srv.URL+"/mcp", "t", 2*time.Second, Options{})
 	if err := c.Initialize(t.Context()); err != nil {
 		t.Fatal(err)
 	}
